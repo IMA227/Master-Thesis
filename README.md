@@ -24,9 +24,9 @@ In my master’s thesis, I compare gas and oil futures returns across six market
 | 08 | [01 Quantile models](08%20Quantile%20Forecasting/01%20Quantile%20models.ipynb) | Estimates the 10th, 50th and 90th percentiles of the next TTF return. |
 | 08 | [02 Quantile and interval evaluation](08%20Quantile%20Forecasting/02%20Quantile%20and%20interval%20evaluation.ipynb) | Measures quantile losses, interval scores and the share of returns inside the 80% prediction intervals. |
 
-## Optional data imports (folder 00)
+## Data imports (folder 00)
 
-You can skip this folder unless you want to collect the raw data yourself. For live downloads, notebooks **02** and **03** read their keys from environment variables, while **04** uses your Copernicus account.
+For live downloads, notebooks **02** and **03** read their keys from environment variables, while **04** uses your Copernicus account.
 
 | Notebook or query | What it does | What you need |
 | --- | --- | --- |
