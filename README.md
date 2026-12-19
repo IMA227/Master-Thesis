@@ -35,7 +35,7 @@ Run queries 05a and 05b in BigQuery and save each result as a CSV file before ru
 | 04 | [01 Matched gas and oil returns](04%20Benchmark-Adjusted%20Return%20Analysis/01%20Matched%20gas%20and%20oil%20returns.ipynb) | Compares gas and oil returns over matched trading intervals before and after adjusting for historical differences. |
 | 05 | [01 Daily return gaps](05%20Difference-in-Differences%20%28DiD%29/01%20Daily%20return%20gaps.ipynb) | Compares average daily return gaps before and after the invasion for four market pairs. |
 | 06 | [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) | Estimates how daily and weekly TTF returns relate to physical conditions and news coverage. |
-| 07 | [01 Historical windows and Welch intervals](07%20Robustness%20and%20Statistical%20Inference/01%20Historical%20windows%20and%20Welch%20intervals.ipynb) | Checks how unusual the eight-session moves were and calculates Welch intervals for TTF and the TTF–Henry Hub gap. |
+| 07 | [01 H1 and H2 robustness checks](07%20Robustness%20and%20Statistical%20Inference/01%20H1%20and%20H2%20robustness%20checks.ipynb) | Checks the TTF response and the TTF–Henry Hub gap against earlier moves, calculates Welch intervals and compares historical means with the Bloomberg Commodity Index (BCOM). |
 | 07 | [02 TTF contract sensitivity](07%20Robustness%20and%20Statistical%20Inference/02%20TTF%20contract%20sensitivity.ipynb) | Checks how the switch from the March to the April TTF contract affects the estimates. |
 | 08 | [01 Forecast inputs](08%20Mean%20Forecasting%20and%20Machine%20Learning/01%20Forecast%20inputs.ipynb) | Matches each forecast date to earlier returns, physical indicators and news coverage. |
 | 08 | [02 Mean models](08%20Mean%20Forecasting%20and%20Machine%20Learning/02%20Mean%20models.ipynb) | Uses OLS, Elastic Net and Random Forest to forecast the next TTF return. |
@@ -53,6 +53,8 @@ jupyter lab
 ```
 
 Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. If you’re looking for a particular result, you can run any notebook in folders 02–07 on its own.
+
+For Table D.6, run `07/01 H1 and H2 robustness checks`. It reads [daily BCOM closing levels](https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv) from Azure and matches them to the start and end dates of each gas return.
 
 I used the same 898 dates to evaluate the mean and quantile forecasts. You can see how I selected them in `08/01 Forecast inputs`. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
 
