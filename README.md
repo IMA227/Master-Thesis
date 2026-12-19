@@ -26,6 +26,8 @@ Run queries 05a and 05b in BigQuery and save each result as a CSV file before ru
 
 ## Analysis notebooks
 
+I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The first two cover prices and physical indicators, and the third covers news. The data app also keeps earlier tables from the individual source files. Its downloads list the original archive alongside the related notebooks below.
+
 | Folder | Notebook | What it does |
 | --- | --- | --- |
 | 02 | [01 Prices and physical data](02%20EDAs/01%20Prices%20and%20physical%20data.ipynb) | Matches returns across markets and pairs daily TTF returns with physical indicators. |
@@ -54,7 +56,7 @@ jupyter lab
 
 Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. If you’re looking for a particular result, you can run any notebook in folders 02–07 on its own.
 
-For Table D.6, run `07/01 H1 and H2 robustness checks`. It reads [daily BCOM closing levels](https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv) from Azure and matches them to the start and end dates of each gas return.
+For [Table D.6](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-6#results), run [01 H1 and H2 robustness checks](07%20Robustness%20and%20Statistical%20Inference/01%20H1%20and%20H2%20robustness%20checks.ipynb) in folder 07. It reads the [daily BCOM closing levels](https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv) from Azure and matches them to the start and end dates of each gas return. The series is the USD excess return index from [Investing.com](https://www.investing.com/indices/bloomberg-commodity-historical-data).
 
 I used the same 898 dates to evaluate the mean and quantile forecasts. You can see how I selected them in `08/01 Forecast inputs`. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
 
