@@ -36,8 +36,8 @@ I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The
 | 03 | [01 Abnormal returns and event windows](03%20Event%20Study/01%20Abnormal%20returns%20and%20event%20windows.ipynb) | Estimates abnormal returns over several event windows around the invasion. |
 | 04 | [01 Matched gas and oil returns](04%20Benchmark-Adjusted%20Return%20Analysis/01%20Matched%20gas%20and%20oil%20returns.ipynb) | Compares gas and oil returns over matched trading intervals before and after adjusting for historical differences. |
 | 05 | [01 Daily return gaps](05%20Difference-in-Differences%20%28DiD%29/01%20Daily%20return%20gaps.ipynb) | Compares average daily return gaps before and after the invasion for four market pairs. |
-| 06 | [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) | Estimates how daily and weekly TTF returns relate to physical conditions and news coverage. |
-| 07 | [01 H1 and H2 robustness checks](07%20Robustness%20and%20Statistical%20Inference/01%20H1%20and%20H2%20robustness%20checks.ipynb) | Checks the TTF response and the TTF–Henry Hub gap against earlier moves, calculates Welch intervals and compares historical means with the Bloomberg Commodity Index (BCOM). |
+| 06 | [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) | Estimates how daily and weekly TTF returns relate to physical conditions and news coverage. Compares current and lagged heating requirements on the same 135 weeks. |
+| 07 | [01 H1 and H2 robustness checks](07%20Robustness%20and%20Statistical%20Inference/01%20H1%20and%20H2%20robustness%20checks.ipynb) | Checks the TTF response and the TTF–Henry Hub gap against earlier moves, calculates Welch intervals and compares historical means with the Bloomberg Commodity Index (BCOM). Also checks how the results change with the end date of the event window. |
 | 07 | [02 TTF contract sensitivity](07%20Robustness%20and%20Statistical%20Inference/02%20TTF%20contract%20sensitivity.ipynb) | Checks how the switch from the March to the April TTF contract affects the estimates. |
 | 08 | [01 Forecast inputs](08%20Mean%20Forecasting%20and%20Machine%20Learning/01%20Forecast%20inputs.ipynb) | Matches each forecast date to earlier returns, physical indicators and news coverage. |
 | 08 | [02 Mean models](08%20Mean%20Forecasting%20and%20Machine%20Learning/02%20Mean%20models.ipynb) | Uses OLS, Elastic Net and Random Forest to forecast the next TTF return. |
@@ -56,8 +56,12 @@ jupyter lab
 
 Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. If you’re looking for a particular result, you can run any notebook in folders 02–07 on its own.
 
+For [Table E.7](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-e-7#results), run [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) in folder 06. The first comparison changes only the timing of heating degree days (HDD). The last row also uses current-week wind and B11 hydropower.
+
 For [Table D.6](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-6#results), run [01 H1 and H2 robustness checks](07%20Robustness%20and%20Statistical%20Inference/01%20H1%20and%20H2%20robustness%20checks.ipynb) in folder 07. It reads the [daily BCOM closing levels](https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv) from Azure and matches them to the start and end dates of each gas return. The series is the USD excess return index from [Investing.com](https://www.investing.com/indices/bloomberg-commodity-historical-data).
 
-I used the same 898 dates to evaluate the mean and quantile forecasts. You can see how I selected them in `08/01 Forecast inputs`. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
+The final cell of the same notebook reproduces [Table D.2, Panel F](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-2&panel=6#results). It holds the historical means and the start date of 24 February 2022 fixed and varies the last session from +5 to +10.
+
+I ran the mean and quantile forecasts on Google Cloud Platform (GCP) and evaluated both on the same 898 dates. You can see how I selected them in `08/01 Forecast inputs`. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
 
 If you’d like to refit the models yourself, allow several hours. Run `08/02` followed by `08/03` for the mean forecasts and `09/01` followed by `09/02` for the quantiles. Keep both notebooks in each pair on the same kernel so the evaluation uses your new forecasts.
