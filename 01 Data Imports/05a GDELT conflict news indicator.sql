@@ -1,4 +1,4 @@
--- Calculate the daily share of conflict news across all media
+-- Calculate the daily conflict-news share across eligible GDELT sources
 DECLARE start_date DATE DEFAULT DATE '2018-01-01';
 DECLARE end_date_exclusive DATE DEFAULT DATE '2025-01-01';
 
