@@ -18,11 +18,10 @@ For live downloads, notebooks 02 and 03 read their API keys from environment var
 | [03 Wind and hydropower](01%20Data%20Imports/03%20Wind%20and%20hydropower.ipynb) | Converts wind and hydropower readings into daily generation totals. | Saved ENTSO-E files or `ENTSOE_TOKEN` for downloads |
 | [04 Heating degree days](01%20Data%20Imports/04%20Heating%20degree%20days.ipynb) | Calculates population-weighted heating degree days for the EU and UK. | GISCO boundaries and either saved ERA5 files or a Copernicus CDS API key configured for `cdsapi` |
 | [05a GDELT all media.sql](01%20Data%20Imports/05a%20GDELT%20all%20media.sql) | Counts all articles and conflict-related articles each day across eligible GDELT sources. | Google BigQuery access |
-| [05b GDELT newspaper panel.sql](01%20Data%20Imports/05b%20GDELT%20newspaper%20panel.sql) | Reports the same daily counts separately for each of the 12 newspapers. | Google BigQuery access |
-| [06 Conflict news](01%20Data%20Imports/06%20Conflict%20news.ipynb) | Uses the two BigQuery exports to calculate the daily and weekly share of articles about the war. | CSV exports from 05a and 05b |
+| [06 Conflict news](01%20Data%20Imports/06%20Conflict%20news.ipynb) | Calculates daily and weekly conflict-news shares across all eligible GDELT sources. | CSV export from 05a |
 | [07 CME settlements and calendars](01%20Data%20Imports/07%20CME%20settlements%20and%20calendars.ipynb) | Extracts settlement prices for the March and April 2022 TTF contracts and identifies exchange holidays. | CME SPAN and Globex archives |
 
-Run queries 05a and 05b in BigQuery and save each result as a CSV file before running notebook 06. The opening cells of 06 list the filenames and the default location, `Data/GDELT` alongside the repository.
+Run query 05a in BigQuery and save the result as daily_all_media_no_Panel_2018-01-01_2024-12-31.csv in Data/GDELT alongside the repository before running notebook 06. The opening cells of 06 show how to change the default location.
 
 ## Analysis notebooks
 
@@ -32,7 +31,7 @@ I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The
 | --- | --- | --- |
 | 02 | [01 Prices and physical data](02%20EDAs/01%20Prices%20and%20physical%20data.ipynb) | Matches returns across markets and pairs daily TTF returns with physical indicators. |
 | 02 | [02 Markets and physical indicators](02%20EDAs/02%20Markets%20and%20physical%20indicators.ipynb) | Plots prices, return variability and seasonal patterns in the physical indicators. |
-| 02 | [03 Conflict news](02%20EDAs/03%20Conflict%20news.ipynb) | Compares coverage of the war in the 12 newspapers with coverage across all media. |
+| 02 | [03 Conflict news](02%20EDAs/03%20Conflict%20news.ipynb) | Plots daily and weekly conflict-news shares across all eligible GDELT sources. |
 | 03 | [01 Abnormal returns and event windows](03%20Event%20Study/01%20Abnormal%20returns%20and%20event%20windows.ipynb) | Estimates abnormal returns over several event windows around the invasion. |
 | 04 | [01 Matched gas and oil returns](04%20Benchmark-Adjusted%20Return%20Analysis/01%20Matched%20gas%20and%20oil%20returns.ipynb) | Compares gas and oil returns over matched trading intervals before and after adjusting for historical differences. |
 | 05 | [01 Daily return gaps](05%20Difference-in-Differences%20%28DiD%29/01%20Daily%20return%20gaps.ipynb) | Compares average daily return gaps before and after the invasion for four market pairs. |
