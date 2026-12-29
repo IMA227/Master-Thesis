@@ -1,10 +1,6 @@
 # The Russian Invasion of Ukraine and European Energy Futures Prices
 *Event-Study Evidence from Gas and Oil Markets, 2018–2024*
 
-The master’s thesis looks at how gas and oil futures responded to Russia’s invasion of Ukraine. I compare returns across six markets over the first eight trading sessions, from 24 February to 7 March 2022.
-
-For Dutch TTF gas futures, I also examine how returns relate to physical conditions and the conflict-news share. I then ask whether the same information helps predict the next session’s return or its range.
-
 The analysis notebooks in folders 02–09 load data directly from Azure Blob Storage. The data include the [TTF contract prices](https://masterthesisdata2026.blob.core.windows.net/thesis-data/ttf_cme_settlements_mar_apr_2022.csv), [mean forecasts](https://masterthesisdata2026.blob.core.windows.net/thesis-data/ttf_mean_forecasts_2021_2024.csv) and [quantile forecasts](https://masterthesisdata2026.blob.core.windows.net/thesis-data/ttf_quantile_forecasts_2021_2024.csv) shown in the [thesis data app](https://energy-futures-data-app.vercel.app/). No separate downloads or changes to file paths are needed for these notebooks.
 
 ## Data imports (folder 01)
