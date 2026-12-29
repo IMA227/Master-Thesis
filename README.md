@@ -9,19 +9,17 @@ For Dutch TTF gas futures, I also examine how returns relate to physical conditi
 
 ## Data imports (folder 01)
 
-For live downloads, notebooks 02 and 03 read their API keys from environment variables. Notebook 04 uses a Copernicus account.
+For live downloads, notebooks 02 and 03 read their API keys from environment variables. (These keys cannot be published here, but [GIE](https://alsi.gie.eu/account) and [ENTSO-E](https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token) issue them free of charge.) Notebook 04 uses a Copernicus account.
 
-| Notebook or query | What it does | Requirements |
-| --- | --- | --- |
-| [01 Futures prices](01%20Data%20Imports/01%20Futures%20prices.ipynb) | Collects daily closing prices for six futures markets from Yahoo Finance and TradingView. | Saved workbooks or `yfinance` and `tvDatafeed` |
-| [02 Gas storage and LNG](01%20Data%20Imports/02%20Gas%20storage%20and%20LNG.ipynb) | Combines EU gas storage levels with data on LNG send-out and terminal capacity. | AGSI storage CSV and either saved ALSI records or `GIE_API_KEY` for downloads |
-| [03 Wind and hydropower](01%20Data%20Imports/03%20Wind%20and%20hydropower.ipynb) | Converts wind and hydropower readings into daily generation totals. | Saved ENTSO-E files or `ENTSOE_TOKEN` for downloads |
-| [04 Heating degree days](01%20Data%20Imports/04%20Heating%20degree%20days.ipynb) | Calculates population-weighted heating degree days for the EU and UK. | GISCO boundaries and either saved ERA5 files or a Copernicus CDS API key configured for `cdsapi` |
-| [05a GDELT conflict news indicator.sql](01%20Data%20Imports/05a%20GDELT%20conflict%20news%20indicator.sql) | Counts eligible GDELT URL-days and those matching the conflict filter. | Google BigQuery access |
-| [06 Conflict news indicator](01%20Data%20Imports/06%20Conflict%20news.ipynb) | Calculates daily and weekly conflict-news shares across all eligible GDELT sources. | CSV export from 05a |
-| [07 CME settlements and calendars](01%20Data%20Imports/07%20CME%20settlements%20and%20calendars.ipynb) | Extracts settlement prices for the March and April 2022 TTF contracts and identifies exchange holidays. | CME SPAN and Globex archives |
-
-Run query 05a in BigQuery and save the result as `daily_all_media_no_Panel_2018-01-01_2024-12-31.csv` in Data/GDELT alongside the repository before running notebook 06. The opening cells of 06 show how to change the default location.
+| Notebook or query | What it does |
+| --- | --- |
+| [01 Futures prices](01%20Data%20Imports/01%20Futures%20prices.ipynb) | Collects daily closing prices for six futures markets from Yahoo Finance and TradingView. |
+| [02 Gas storage and LNG](01%20Data%20Imports/02%20Gas%20storage%20and%20LNG.ipynb) | Combines EU gas storage levels with data on LNG send-out and terminal capacity. |
+| [03 Wind and hydropower](01%20Data%20Imports/03%20Wind%20and%20hydropower.ipynb) | Converts wind and hydropower readings into daily generation totals. |
+| [04 Heating degree days](01%20Data%20Imports/04%20Heating%20degree%20days.ipynb) | Calculates population-weighted heating degree days for the EU and UK. |
+| [05a GDELT conflict news indicator.sql](01%20Data%20Imports/05a%20GDELT%20conflict%20news%20indicator.sql) | Counts eligible GDELT URL-days and those matching the conflict filter. |
+| [06 Conflict news indicator](01%20Data%20Imports/06%20Conflict%20news.ipynb) | Calculates daily and weekly conflict-news shares across all eligible GDELT sources. |
+| [07 CME settlements and calendars](01%20Data%20Imports/07%20CME%20settlements%20and%20calendars.ipynb) | Extracts settlement prices for the March and April 2022 TTF contracts and identifies exchange holidays. |
 
 ## Analysis notebooks
 
