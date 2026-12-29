@@ -50,4 +50,4 @@ Run the cells in each notebook from top to bottom.
 
 1. **Data imports.** Skip folder `01` unless you want to import the data again.
 2. **Analysis.** Run the notebooks in folders `02` to `07` in numerical order.
-3. **Forecasts.** Run `08/01` to check the inputs. For the mean forecasts, run `08/02` followed by `08/03`. For the quantile forecasts, run `09/01` followed by `09/02`. Use the same kernel for both notebooks in each pair.
+3. **Forecasts.** Run `08/01` to check the inputs. For the mean forecasts, run `08/02` followed by `08/03`. For the quantile forecasts, run `09/01` followed by `09/02`.
