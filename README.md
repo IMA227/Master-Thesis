@@ -1,17 +1,17 @@
 # The Russian Invasion of Ukraine and European Energy Futures Prices
 *Event-Study Evidence from Gas and Oil Markets, 2018–2024*
 
-The analysis notebooks in folders 02–09 load data directly from Azure Blob Storage. They also fetch individual TTF contract prices and the published forecasts from the [thesis data app](https://energy-futures-data-app.vercel.app/). You don’t need to download the data separately, change any file paths or enter API keys.
+The analysis notebooks in folders 02–09 load data directly from Azure Blob Storage. They also fetch individual TTF contract prices and the published forecasts from the [thesis data app](https://energy-futures-data-app.vercel.app/). No separate downloads or changes to file paths are needed for these notebooks.
 
-My master’s thesis looks at how gas and oil futures responded to Russia’s invasion of Ukraine. I compare returns across six markets over the first eight trading sessions, from 24 February to 7 March 2022.
+The master’s thesis looks at how gas and oil futures responded to Russia’s invasion of Ukraine. I compare returns across six markets over the first eight trading sessions, from 24 February to 7 March 2022.
 
 For Dutch TTF gas futures, I also examine how returns relate to physical conditions and the conflict-news share. I then ask whether the same information helps predict the next session’s return or its range.
 
 ## Data imports (folder 01)
 
-For live downloads, notebooks 02 and 03 read their API keys from environment variables. Notebook 04 uses your Copernicus account.
+For live downloads, notebooks 02 and 03 read their API keys from environment variables. Notebook 04 uses a Copernicus account.
 
-| Notebook or query | What it does | What you need |
+| Notebook or query | What it does | Requirements |
 | --- | --- | --- |
 | [01 Futures prices](01%20Data%20Imports/01%20Futures%20prices.ipynb) | Collects daily closing prices for six futures markets from Yahoo Finance and TradingView. | Saved workbooks or `yfinance` and `tvDatafeed` |
 | [02 Gas storage and LNG](01%20Data%20Imports/02%20Gas%20storage%20and%20LNG.ipynb) | Combines EU gas storage levels with data on LNG send-out and terminal capacity. | AGSI storage CSV and either saved ALSI records or `GIE_API_KEY` for downloads |
@@ -53,7 +53,7 @@ python -m pip install jupyterlab numpy pandas openpyxl matplotlib scipy statsmod
 jupyter lab
 ```
 
-Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. If you’re looking for a particular result, you can run any notebook in folders 02–07 on its own.
+Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. Each notebook in folders 02–07 can also be run independently.
 
 For [Table E.7](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-e-7#results), run [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) in folder 06. The first comparison changes only the timing of heating degree days (HDD). The last row also uses current-week wind and B11 hydropower.
 
@@ -61,6 +61,6 @@ For [Table D.6](https://energy-futures-data-app.vercel.app/analysis/robustness?r
 
 The final cell of the same notebook reproduces [Table D.2, Panel F](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-2&panel=6#results). It holds the historical means and the start date of 24 February 2022 fixed and varies the last session from +5 to +10.
 
-I ran the mean and quantile forecasts on Google Cloud Platform (GCP) and evaluated both on the same 898 dates. You can see how I selected them in `08/01 Forecast inputs`. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
+I ran the mean and quantile forecasts on Google Cloud Platform (GCP) and evaluated both on the same 898 dates. `08/01 Forecast inputs` documents how these dates were selected. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
 
-If you’d like to refit the models yourself, allow several hours. Run `08/02` followed by `08/03` for the mean forecasts and `09/01` followed by `09/02` for the quantiles. Keep both notebooks in each pair on the same kernel so the evaluation uses your new forecasts.
+Refitting the models can take several hours. Run `08/02` followed by `08/03` for the mean forecasts and `09/01` followed by `09/02` for the quantiles. Keep both notebooks in each pair on the same kernel so the evaluation uses the newly generated forecasts.
