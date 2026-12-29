@@ -40,7 +40,7 @@ The analysis notebooks in folders 02–09 load data directly from Azure Blob Sto
 
 ## How to reproduce the results
 
-The forecast notebooks in folders `08` and `09` ran on Google Cloud Platform (GCP) because fitting the models requires substantial CPU power and can take several hours. All other notebooks ran locally.
+The forecast notebooks in folders `08` and `09` ran on Google Cloud Platform (GCP) because fitting the forecasting models takes several hours. However, the other notebooks ran locally.
 
 Run the cells in each notebook from top to bottom.
 
