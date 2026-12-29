@@ -9,8 +9,6 @@ For Dutch TTF gas futures, I also examine how returns relate to physical conditi
 
 ## Data imports (folder 01)
 
-For live downloads, notebooks 02 and 03 read their API keys from environment variables. (These keys cannot be published here, but [GIE](https://alsi.gie.eu/account) and [ENTSO-E](https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token) issue them free of charge.) Notebook 04 uses a Copernicus account.
-
 | Notebook or query | What it does |
 | --- | --- |
 | [01 Futures prices](01%20Data%20Imports/01%20Futures%20prices.ipynb) | Collects daily closing prices for six futures markets from Yahoo Finance and TradingView. |
