@@ -23,7 +23,7 @@ For live downloads, notebooks 02 and 03 read their API keys from environment var
 
 ## Analysis notebooks
 
-I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The first two cover prices and physical indicators, and the third covers the conflict news indicator. The data app also keeps earlier tables from the individual source files. Its downloads list the original archive alongside the related notebooks below.
+I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The first two cover prices and physical indicators, and the third covers the conflict news indicator.
 
 | Folder | Notebook | What it does |
 | --- | --- | --- |
