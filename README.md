@@ -39,7 +39,7 @@ I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The
 | 08 | [01 Forecast inputs](08%20Mean%20Forecasting%20and%20Machine%20Learning/01%20Forecast%20inputs.ipynb) | Matches each forecast date to earlier returns, physical indicators and the conflict-news share. |
 | 08 | [02 Mean models](08%20Mean%20Forecasting%20and%20Machine%20Learning/02%20Mean%20models.ipynb) | Uses OLS, Elastic Net and Random Forest to forecast the next TTF return. |
 | 08 | [03 Mean forecast evaluation](08%20Mean%20Forecasting%20and%20Machine%20Learning/03%20Mean%20forecast%20evaluation.ipynb) | Checks whether the models beat forecasts based on the historical mean or a zero return. |
-| 09 | [01 Quantile models](09%20Quantile%20Forecasting/01%20Quantile%20models.ipynb) | Estimates the 10th, 50th and 90th percentiles of the next TTF return. |
+| 09 | [01 Quantile models](09%20Quantile%20Forecasting/01%20Quantile%20models.ipynb) | Gives low, middle and high forecasts for the next TTF return (10th, 50th and 90th percentiles). |
 | 09 | [02 Quantile and interval evaluation](09%20Quantile%20Forecasting/02%20Quantile%20and%20interval%20evaluation.ipynb) | Measures quantile losses, interval scores and how often the 80% prediction intervals cover the observed return. |
 
 ## How to reproduce the results
