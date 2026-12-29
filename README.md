@@ -48,8 +48,6 @@ The forecast notebooks in folders `08` and `09` ran on Google Cloud Platform (GC
 
 Run the cells in each notebook from top to bottom.
 
-1. **Data imports.** Skip folder `01` unless the source data need to be imported again.
+1. **Data imports.** Skip folder `01` unless you want to import the data again.
 2. **Analysis.** Run the notebooks in folders `02` to `07` in numerical order.
-3. **Forecasts.** To check the inputs first, run `08/01`. Then choose one of the following options.
-   - **Use the published forecasts.** Run `08/03` and `09/02`, each in a fresh kernel.
-   - **Generate new forecasts.** Run `08/02` followed by `08/03` for the mean forecasts, then `09/01` followed by `09/02` for the quantile forecasts. Use the same kernel for both notebooks in each pair.
+3. **Forecasts.** Run `08/01` to check the inputs. For the mean forecasts, run `08/02` followed by `08/03`. For the quantile forecasts, run `09/01` followed by `09/02`. Use the same kernel for both notebooks in each pair.
