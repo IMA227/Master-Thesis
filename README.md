@@ -44,13 +44,6 @@ I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The
 
 ## How to reproduce the results
 
-Open a terminal in the repository folder, install the packages and start JupyterLab.
-
-```bash
-python -m pip install jupyterlab numpy pandas openpyxl matplotlib scipy statsmodels scikit-learn threadpoolctl
-jupyter lab
-```
-
 Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. Each notebook in folders 02–07 can also be run independently.
 
 For [Table E.7](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-e-7#results), run [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) in folder 06. The first comparison changes only the timing of heating degree days (HDD). The last row also uses current-week wind and B11 hydropower.
