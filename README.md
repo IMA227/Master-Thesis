@@ -44,14 +44,12 @@ I grouped the exploratory work into three notebooks in [02 EDAs](02%20EDAs). The
 
 ## How to reproduce the results
 
-Run the cells in each notebook from top to bottom. Start with the three notebooks in folder 02 in numerical order, then work through folders 03–07 for the event study, market comparisons, regressions and robustness checks. Each notebook in folders 02–07 can also be run independently.
+The forecast notebooks in folders `08` and `09` ran on Google Cloud Platform (GCP) because fitting the models requires substantial CPU power and can take several hours. All other notebooks ran locally.
 
-For [Table E.7](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-e-7#results), run [01 TTF regressions](06%20OLS/01%20TTF%20regressions.ipynb) in folder 06. The first comparison changes only the timing of heating degree days (HDD). The last row also uses current-week wind and B11 hydropower.
+Run the cells in each notebook from top to bottom.
 
-For [Table D.6](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-6#results), run [01 H1 and H2 robustness checks](07%20Robustness%20and%20Statistical%20Inference/01%20H1%20and%20H2%20robustness%20checks.ipynb) in folder 07. It reads the [daily BCOM closing levels](https://masterthesisdata2026.blob.core.windows.net/thesis-data/BCOM_Bloomberg_Commodity_Index_Daily_2018_2024.csv) from Azure and matches them to the start and end dates of each gas return. The series is the USD excess return index from [Investing.com](https://www.investing.com/indices/bloomberg-commodity-historical-data).
-
-The final cell of the same notebook reproduces [Table D.2, Panel F](https://energy-futures-data-app.vercel.app/analysis/robustness?result=table-d-2&panel=6#results). It holds the historical means and the start date of 24 February 2022 fixed and varies the last session from +5 to +10.
-
-I ran the mean and quantile forecasts on Google Cloud Platform (GCP) and evaluated both on the same 898 dates. `08/01 Forecast inputs` documents how these dates were selected. To score the published forecasts, open `08/03 Mean forecast evaluation` and `09/02 Quantile and interval evaluation` in fresh kernels and run all the cells.
-
-Refitting the models can take several hours. Run `08/02` followed by `08/03` for the mean forecasts and `09/01` followed by `09/02` for the quantiles. Keep both notebooks in each pair on the same kernel so the evaluation uses the newly generated forecasts.
+1. **Data imports (optional).** Skip folder `01` unless the source data need to be imported again.
+2. **Analysis.** Run the notebooks in folders `02` to `07` in numerical order.
+3. **Forecasts.** To check the inputs first, run `08/01` (optional). Then choose one of the following options.
+   - **Use the published forecasts.** Run `08/03` and `09/02`, each in a fresh kernel.
+   - **Generate new forecasts.** Run `08/02` followed by `08/03` for the mean forecasts, then `09/01` followed by `09/02` for the quantile forecasts. Use the same kernel for both notebooks in each pair.
